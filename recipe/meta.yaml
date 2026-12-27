@@ -1,19 +1,19 @@
 {% set python_min = python_min|default("3.8") %}
 {% set name = "pyexcel-io" %}
-{% set version = "0.6.7" %}
+{% set version = "0.6.10" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: 2c33d8df505e21a13bed585ac6ab7d30ec826a9f156b758394af5d22359bddb9
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: 996228f4141005b165ebf8086b30a7a130d1cb33c03c59df5fb804f27a9c6f01
 
 build:
   noarch: python
   number: 0
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation 
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
@@ -28,7 +28,7 @@ requirements:
 test:
   requires:
     - python {{ python_min }}
-  
+
   imports:
     - pyexcel_io
     - pyexcel_io.database
