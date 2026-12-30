@@ -1,6 +1,6 @@
 {% set python_min = python_min|default("3.8") %}
 {% set name = "pyexcel-io" %}
-{% set version = "0.6.11" %}
+{% set version = "0.6.13" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: 50f218c61d8e7ee5839258f5241a9e4d80dd976ee1a0ed897107a7d0cd226072
+  sha256: 1893be46b140f1ed60835a5274d9e40b3e44ea2a3fbef71f5df06febcaf59af6
 
 build:
   noarch: python
